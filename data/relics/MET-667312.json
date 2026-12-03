@@ -1,0 +1,38 @@
+{
+ "relic_id": "MET-667312",
+ "name": "Tray",
+ "aliases": [],
+ "dynasty": "明",
+ "dynasty_confidence": "medium",
+ "year_range": [
+  1573,
+  1620
+ ],
+ "category": "漆器",
+ "material": "Red and black lacquer, brass mounts",
+ "dimensions": "H. 2 3/4 in. (7 cm); W. 12 1/8 in. (30.8 cm); L. 20 1/8 in. (51.1 cm)",
+ "excavated_from": "",
+ "collection": {
+  "museum": "大都会艺术博物馆",
+  "region": "北美洲",
+  "inventory_no": "2015.500.1.116"
+ },
+ "summary": "Tray。China。Ming dynasty (1368–1644), Wanli period (1573–1620)",
+ "history": "",
+ "interpretation": [],
+ "images": [
+  {
+   "url": "https://images.metmuseum.org/CRDImages/as/original/DP-35130-001.jpg",
+   "license": "CC0",
+   "credit": "The Metropolitan Museum of Art, CC0"
+  }
+ ],
+ "source_url": "https://www.metmuseum.org/art/collection/search/667312",
+ "license": "CC0",
+ "tags": [],
+ "related": [],
+ "raw_ref": "raw/met/667312.json",
+ "needs_review": false,
+ "fetched_at": "2026-12-03",
+ "updated_at": "2026-12-03"
+}

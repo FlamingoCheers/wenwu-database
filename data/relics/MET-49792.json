@@ -1,0 +1,38 @@
+{
+ "relic_id": "MET-49792",
+ "name": "Poem",
+ "aliases": [],
+ "dynasty": "清",
+ "dynasty_confidence": "medium",
+ "year_range": [
+  1925,
+  1925
+ ],
+ "category": "杂器",
+ "material": "Folding fan mounted as an album leaf; ink on paper",
+ "dimensions": "7 x 19 3/8 in. (17.8 x 49.2 cm)",
+ "excavated_from": "",
+ "collection": {
+  "museum": "大都会艺术博物馆",
+  "region": "北美洲",
+  "inventory_no": "1995.289.22"
+ },
+ "summary": "Folding fan mounted as an album leaf。China",
+ "history": "",
+ "interpretation": [],
+ "images": [
+  {
+   "url": "https://images.metmuseum.org/CRDImages/as/original/DP-32383-001.jpg",
+   "license": "CC0",
+   "credit": "The Metropolitan Museum of Art, CC0"
+  }
+ ],
+ "source_url": "https://www.metmuseum.org/art/collection/search/49792",
+ "license": "CC0",
+ "tags": [],
+ "related": [],
+ "raw_ref": "raw/met/49792.json",
+ "needs_review": false,
+ "fetched_at": "2026-12-03",
+ "updated_at": "2026-12-03"
+}

@@ -1,0 +1,40 @@
+{
+ "relic_id": "MET-904718",
+ "name": "Landscapes",
+ "aliases": [],
+ "dynasty": "明",
+ "dynasty_confidence": "medium",
+ "year_range": [
+  1634,
+  1666
+ ],
+ "category": "杂器",
+ "material": "Album of twelve leaves; ink on paper",
+ "dimensions": "Image: 9 3/8 × 6 1/8 in. (23.8 × 15.6 cm)\r\nAlbum: 11 9/16 × 15 7/16 in. (29.4 × 39.2 cm)\r\nAlbum: 11 11/16 × 7 3/4 in. (29.7 × 19.7 cm)",
+ "excavated_from": "",
+ "collection": {
+  "museum": "大都会艺术博物馆",
+  "region": "北美洲",
+  "inventory_no": "2024.288a–l"
+ },
+ "summary": "Album。China。Qing dynasty (1644–1911)",
+ "history": "",
+ "interpretation": [],
+ "images": [
+  {
+   "url": "https://images.metmuseum.org/CRDImages/as/original/DP-33643-001.jpg",
+   "license": "CC0",
+   "credit": "The Metropolitan Museum of Art, CC0"
+  }
+ ],
+ "source_url": "https://www.metmuseum.org/art/collection/search/904718",
+ "license": "CC0",
+ "tags": [
+  "山水"
+ ],
+ "related": [],
+ "raw_ref": "raw/met/904718.json",
+ "needs_review": false,
+ "fetched_at": "2026-12-03",
+ "updated_at": "2026-12-03"
+}

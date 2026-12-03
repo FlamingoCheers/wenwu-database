@@ -1,0 +1,41 @@
+{
+ "relic_id": "MET-70361",
+ "name": "Buddhist headdress",
+ "aliases": [],
+ "dynasty": "清",
+ "dynasty_confidence": "medium",
+ "year_range": [
+  1700,
+  1799
+ ],
+ "category": "杂器",
+ "material": "Silk and metal thread embroidery on silk satin",
+ "dimensions": "W. 20 3/8  (51.75 cm)\r\nRibbons are 22 ½ long (57.15 cm)\r\nTies are 10 inches long (25.4 cm)",
+ "excavated_from": "",
+ "collection": {
+  "museum": "大都会艺术博物馆",
+  "region": "北美洲",
+  "inventory_no": "62.216"
+ },
+ "summary": "Headdress。China。Qing dynasty (1644–1911)",
+ "history": "",
+ "interpretation": [],
+ "images": [
+  {
+   "url": "https://images.metmuseum.org/CRDImages/as/original/LC-62_216_F1.jpg",
+   "license": "CC0",
+   "credit": "The Metropolitan Museum of Art, CC0"
+  }
+ ],
+ "source_url": "https://www.metmuseum.org/art/collection/search/70361",
+ "license": "CC0",
+ "tags": [
+  "佛教",
+  "神话宗教"
+ ],
+ "related": [],
+ "raw_ref": "raw/met/70361.json",
+ "needs_review": false,
+ "fetched_at": "2026-12-03",
+ "updated_at": "2026-12-03"
+}

@@ -1,0 +1,38 @@
+{
+ "relic_id": "MET-55436",
+ "name": "Short spoon",
+ "aliases": [],
+ "dynasty": "宋",
+ "dynasty_confidence": "medium",
+ "year_range": [
+  1000,
+  1199
+ ],
+ "category": "漆器",
+ "material": "Lacquer",
+ "dimensions": "L. 5 1/2 in. (14 cm)",
+ "excavated_from": "",
+ "collection": {
+  "museum": "大都会艺术博物馆",
+  "region": "北美洲",
+  "inventory_no": "2025.606.9"
+ },
+ "summary": "Short spoon。China。Song dynasty (960–1279)",
+ "history": "",
+ "interpretation": [],
+ "images": [
+  {
+   "url": "https://images.metmuseum.org/CRDImages/as/original/DP-46073-001.jpg",
+   "license": "CC0",
+   "credit": "The Metropolitan Museum of Art, CC0"
+  }
+ ],
+ "source_url": "https://www.metmuseum.org/art/collection/search/55436",
+ "license": "CC0",
+ "tags": [],
+ "related": [],
+ "raw_ref": "raw/met/55436.json",
+ "needs_review": false,
+ "fetched_at": "2026-12-03",
+ "updated_at": "2026-12-03"
+}

@@ -1,0 +1,42 @@
+{
+ "relic_id": "MET-911983",
+ "name": "Complete Geographical Map of the Everlasting Unified Qing Empire",
+ "aliases": [],
+ "dynasty": "清",
+ "dynasty_confidence": "medium",
+ "year_range": [
+  1796,
+  1820
+ ],
+ "category": "竹木牙角",
+ "material": "Four-panel folding screen; woodblock print; ink and color on paper",
+ "dimensions": "Each panel: 52 3/16 × 11 13/16 in. (132.6 × 30 cm)",
+ "excavated_from": "",
+ "collection": {
+  "museum": "大都会艺术博物馆",
+  "region": "北美洲",
+  "inventory_no": "2025.437"
+ },
+ "summary": "Screen。China, Suzhou。Qing dynasty (1644–1911), Jiaqing period (1796–1820)",
+ "history": "",
+ "interpretation": [],
+ "images": [
+  {
+   "url": "https://images.metmuseum.org/CRDImages/as/original/DP-41331-001.jpg",
+   "license": "CC0",
+   "credit": "The Metropolitan Museum of Art, CC0"
+  }
+ ],
+ "source_url": "https://www.metmuseum.org/art/collection/search/911983",
+ "license": "CC0",
+ "tags": [
+  "酒文化",
+  "礼制",
+  "家具"
+ ],
+ "related": [],
+ "raw_ref": "raw/met/911983.json",
+ "needs_review": false,
+ "fetched_at": "2026-12-03",
+ "updated_at": "2026-12-03"
+}

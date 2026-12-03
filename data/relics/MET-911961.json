@@ -1,0 +1,42 @@
+{
+ "relic_id": "MET-911961",
+ "name": "The Jade Hairpin",
+ "aliases": [],
+ "dynasty": "清",
+ "dynasty_confidence": "medium",
+ "year_range": [
+  1662,
+  1722
+ ],
+ "category": "竹木牙角",
+ "material": "Woodblock print; ink on paper with additional hand coloring",
+ "dimensions": "Image: 10 7/16 × 10 3/4 in. (26.6 × 27.3 cm)\r\nSheet (single page): 14 5/16. × 12 in. (36.4 × 30.5 cm)\r\nSheet (double page): 14 5/16 × 24 1/16 in. (36.4 × 61.1 cm)",
+ "excavated_from": "",
+ "collection": {
+  "museum": "大都会艺术博物馆",
+  "region": "北美洲",
+  "inventory_no": "2025.427"
+ },
+ "summary": "Print。China, Suzhou。Qing dynasty (1644–1911), Kangxi period (1662–1722)",
+ "history": "",
+ "interpretation": [],
+ "images": [
+  {
+   "url": "https://images.metmuseum.org/CRDImages/as/original/DP-41449-001.jpg",
+   "license": "CC0",
+   "credit": "The Metropolitan Museum of Art, CC0"
+  }
+ ],
+ "source_url": "https://www.metmuseum.org/art/collection/search/911961",
+ "license": "CC0",
+ "tags": [
+  "酒文化",
+  "礼制",
+  "妆饰"
+ ],
+ "related": [],
+ "raw_ref": "raw/met/911961.json",
+ "needs_review": false,
+ "fetched_at": "2026-12-03",
+ "updated_at": "2026-12-03"
+}

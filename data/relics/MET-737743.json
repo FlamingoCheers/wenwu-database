@@ -1,0 +1,40 @@
+{
+ "relic_id": "MET-737743",
+ "name": "Landscapes after old masters",
+ "aliases": [],
+ "dynasty": "清",
+ "dynasty_confidence": "medium",
+ "year_range": [
+  1836,
+  1836
+ ],
+ "category": "杂器",
+ "material": "Album of eight leaves; ink and color on paper",
+ "dimensions": "Image (1a): 11 9/16 × 11 7/16 in. (29.3 × 29.1 cm)\r\nSheet (1b): 17 5/16 × 17 5/16 in. (43.9 × 43.9 cm)\r\nImage (2a): 11 9/16 × 11 7/16 in. (29.3 × 29.1 cm)\r\nSheet (2b): 17 5/16 × 17 5/16 in. (43.9 × 43.9 cm)\r\nImage (3a): 11 9/16 × 11 7/16 in. (29.4 × 29.1 cm)\r\nSheet (3b): 17 5/16 × 17 5/16 in. (44 × 43.9 cm)\r\nImage (3a): 9 7/16 × 9 1/16 in. (23.9 × 23 cm)\r\nSheet (4b): 17 5/16 × 17 5/16 in. (43.9 × 43.9 cm)\r\nImage (5a): 11 9/16 × 11 1/2 in. (29.4 × 29.2 cm)\r\nSheet (5b): 17 5/16 × 17 5/16 in. (43.9 × 43.9 cm)\r\nImage (6a): 11 9/16 × 11 7/16 in. (29.3 × 29.1 cm)\r\nSheet (6b): 17 5/16 × 17 5/16 in. (44 × 44 cm)\r\nImage (7a): 11 9/16 × 11 7/16 in. (29.3 × 29.1 cm)\r\nSheet (7b): 17 5/16 × 17 5/16 in. (43.9 × 44 cm)\r\nImage (8a): 11 9/16 × 11 7/16 in. (29.3 × 29.1 cm)\r\nSheet (8b): 17 5/16 × 17 5/16 in. (43.9 × 44 cm)",
+ "excavated_from": "",
+ "collection": {
+  "museum": "大都会艺术博物馆",
+  "region": "北美洲",
+  "inventory_no": "2024.549.15.1–.8"
+ },
+ "summary": "Album leaves。China。Qing dynasty (1644–1911)",
+ "history": "",
+ "interpretation": [],
+ "images": [
+  {
+   "url": "https://images.metmuseum.org/CRDImages/as/original/DP-42603-001.jpg",
+   "license": "CC0",
+   "credit": "The Metropolitan Museum of Art, CC0"
+  }
+ ],
+ "source_url": "https://www.metmuseum.org/art/collection/search/737743",
+ "license": "CC0",
+ "tags": [
+  "山水"
+ ],
+ "related": [],
+ "raw_ref": "raw/met/737743.json",
+ "needs_review": false,
+ "fetched_at": "2026-12-03",
+ "updated_at": "2026-12-03"
+}

@@ -1,0 +1,40 @@
+{
+ "relic_id": "MET-904735",
+ "name": "Flowers",
+ "aliases": [],
+ "dynasty": "清",
+ "dynasty_confidence": "medium",
+ "year_range": [
+  1844,
+  1917
+ ],
+ "category": "杂器",
+ "material": "Album of twelve leaves; ink and color on silk",
+ "dimensions": "Image (leaves a, b, c, e, f, g, j, k, l): 14 5/16 × 11 5/16 in. (36.4 × 28.7 cm)\r\nImage (leaf d): 14 3/16 × 10 15/16 in. (36 × 27.8 cm)\r\nImage (leaves h, i): 14 1/4 × 10 15/16 in. (36.2 × 27.8 cm)\r\nAlbum  (open): 17 5/16 × 25 15/16 in. (44 × 65.9 cm)\r\nAlbum (closed): 17 3/8 × 12 7/8 in. (44.1 × 32.7 cm)",
+ "excavated_from": "",
+ "collection": {
+  "museum": "大都会艺术博物馆",
+  "region": "北美洲",
+  "inventory_no": "2024.298"
+ },
+ "summary": "Album。China",
+ "history": "",
+ "interpretation": [],
+ "images": [
+  {
+   "url": "https://images.metmuseum.org/CRDImages/as/original/DP-33646-001.jpg",
+   "license": "CC0",
+   "credit": "The Metropolitan Museum of Art, CC0"
+  }
+ ],
+ "source_url": "https://www.metmuseum.org/art/collection/search/904735",
+ "license": "CC0",
+ "tags": [
+  "植物"
+ ],
+ "related": [],
+ "raw_ref": "raw/met/904735.json",
+ "needs_review": false,
+ "fetched_at": "2026-12-03",
+ "updated_at": "2026-12-03"
+}

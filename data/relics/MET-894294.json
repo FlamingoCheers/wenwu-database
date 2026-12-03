@@ -1,0 +1,42 @@
+{
+ "relic_id": "MET-894294",
+ "name": "Vessel in the shape of a leather wrapper",
+ "aliases": [],
+ "dynasty": "宋",
+ "dynasty_confidence": "medium",
+ "year_range": [
+  1000,
+  1199
+ ],
+ "category": "瓷器",
+ "material": "Porcelain with brown glaze (Ding ware)",
+ "dimensions": "H. 2 5/8 in. (6.7 cm); W. 4 7/8 in. (12.4 cm); L. 10 1/4 in. (26 cm)",
+ "excavated_from": "",
+ "collection": {
+  "museum": "大都会艺术博物馆",
+  "region": "北美洲",
+  "inventory_no": "2024.23"
+ },
+ "summary": "Vessel。China。Northern Song (960–1127) to Jin (1115–1234) dynasty",
+ "history": "",
+ "interpretation": [],
+ "images": [
+  {
+   "url": "https://images.metmuseum.org/CRDImages/as/original/DP-28520-001.jpg",
+   "license": "CC0",
+   "credit": "The Metropolitan Museum of Art, CC0"
+  }
+ ],
+ "source_url": "https://www.metmuseum.org/art/collection/search/894294",
+ "license": "CC0",
+ "tags": [
+  "食器",
+  "酒文化",
+  "礼制"
+ ],
+ "related": [],
+ "raw_ref": "raw/met/894294.json",
+ "needs_review": false,
+ "fetched_at": "2026-12-03",
+ "updated_at": "2026-12-03"
+}

@@ -1,0 +1,40 @@
+{
+ "relic_id": "MET-911929",
+ "name": "Picking Tea in Autumn Heat",
+ "aliases": [],
+ "dynasty": "清",
+ "dynasty_confidence": "medium",
+ "year_range": [
+  1796,
+  1820
+ ],
+ "category": "竹木牙角",
+ "material": "Woodblock print; ink on paper with additional hand coloring",
+ "dimensions": "Image: 9 5/16 × 10 7/8 in. (23.6 × 27.6 cm)\r\nSheet: 10 1/4 × 11 13/16 in. (26 × 30 cm)",
+ "excavated_from": "",
+ "collection": {
+  "museum": "大都会艺术博物馆",
+  "region": "北美洲",
+  "inventory_no": "2025.415"
+ },
+ "summary": "Print。China, Suzhou。Qing dynasty (1644–1911), Jiaqing period (1796–1820)",
+ "history": "",
+ "interpretation": [],
+ "images": [
+  {
+   "url": "https://images.metmuseum.org/CRDImages/as/original/DP-40863-001.jpg",
+   "license": "CC0",
+   "credit": "The Metropolitan Museum of Art, CC0"
+  }
+ ],
+ "source_url": "https://www.metmuseum.org/art/collection/search/911929",
+ "license": "CC0",
+ "tags": [
+  "茶文化"
+ ],
+ "related": [],
+ "raw_ref": "raw/met/911929.json",
+ "needs_review": false,
+ "fetched_at": "2026-12-03",
+ "updated_at": "2026-12-03"
+}

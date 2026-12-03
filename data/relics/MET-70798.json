@@ -1,0 +1,43 @@
+{
+ "relic_id": "MET-70798",
+ "name": "Chair strip with dragon and auspicious symbols (one of a pair)",
+ "aliases": [],
+ "dynasty": "清",
+ "dynasty_confidence": "medium",
+ "year_range": [
+  1700,
+  1799
+ ],
+ "category": "杂器",
+ "material": "Silk lampas, metal thread",
+ "dimensions": "69 × 20 3/4 in. (175.3 × 52.7 cm)",
+ "excavated_from": "",
+ "collection": {
+  "museum": "大都会艺术博物馆",
+  "region": "北美洲",
+  "inventory_no": "1988.104.86a"
+ },
+ "summary": "Chair Strip。China。Qing dynasty (1644–1911)",
+ "history": "",
+ "interpretation": [],
+ "images": [
+  {
+   "url": "https://images.metmuseum.org/CRDImages/as/original/LC-1988_104_86a_back.jpg",
+   "license": "CC0",
+   "credit": "The Metropolitan Museum of Art, CC0"
+  }
+ ],
+ "source_url": "https://www.metmuseum.org/art/collection/search/70798",
+ "license": "CC0",
+ "tags": [
+  "祥瑞纹样",
+  "动物",
+  "照明",
+  "家具"
+ ],
+ "related": [],
+ "raw_ref": "raw/met/70798.json",
+ "needs_review": false,
+ "fetched_at": "2026-12-03",
+ "updated_at": "2026-12-03"
+}

@@ -1,0 +1,44 @@
+{
+ "relic_id": "MET-69669",
+ "name": "Daoist priest’s ritual robe with celestial palace",
+ "aliases": [],
+ "dynasty": "清",
+ "dynasty_confidence": "medium",
+ "year_range": [
+  1820,
+  1820
+ ],
+ "category": "杂器",
+ "material": "Silk and metal thread embroidery on silk satin",
+ "dimensions": "Overall: 54 1/2 x 71 in. (138.4 x 180.3 cm)",
+ "excavated_from": "",
+ "collection": {
+  "museum": "大都会艺术博物馆",
+  "region": "北美洲",
+  "inventory_no": "44.61"
+ },
+ "summary": "Robe, Daoist Priest's。China。Qing dynasty (1644–1911)",
+ "history": "",
+ "interpretation": [],
+ "images": [
+  {
+   "url": "https://images.metmuseum.org/CRDImages/as/original/LC-46_61_vwg-001.jpg",
+   "license": "CC0",
+   "credit": "The Metropolitan Museum of Art, CC0"
+  }
+ ],
+ "source_url": "https://www.metmuseum.org/art/collection/search/69669",
+ "license": "CC0",
+ "tags": [
+  "道教",
+  "神话宗教",
+  "礼制",
+  "祭祀",
+  "服饰"
+ ],
+ "related": [],
+ "raw_ref": "raw/met/69669.json",
+ "needs_review": false,
+ "fetched_at": "2026-12-03",
+ "updated_at": "2026-12-03"
+}

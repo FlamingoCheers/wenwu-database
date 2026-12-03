@@ -1,0 +1,41 @@
+{
+ "relic_id": "MET-911874",
+ "name": "Story of the Western Chamber",
+ "aliases": [],
+ "dynasty": "清",
+ "dynasty_confidence": "medium",
+ "year_range": [
+  1736,
+  1795
+ ],
+ "category": "竹木牙角",
+ "material": "HaHanging scroll; woodblock print; two shades of ink on paper with additional hand coloring",
+ "dimensions": "Image: 40 3/4 × 21 3/4 in. (103.5 × 55.2 cm)\r\nOverall with mounting: 70 1/2 × 25 3/4 in. (179.1 × 65.4 cm)\r\nOverall with knobs: 70 1/2 × 27 1/2 in. (179.1 × 69.9 cm)",
+ "excavated_from": "",
+ "collection": {
+  "museum": "大都会艺术博物馆",
+  "region": "北美洲",
+  "inventory_no": "2025.385"
+ },
+ "summary": "Print。China, Suzhou。Qing dynasty (1644–1911), Qianlong period (1736–95)",
+ "history": "",
+ "interpretation": [],
+ "images": [
+  {
+   "url": "https://images.metmuseum.org/CRDImages/as/original/DP-40658-002.jpg",
+   "license": "CC0",
+   "credit": "The Metropolitan Museum of Art, CC0"
+  }
+ ],
+ "source_url": "https://www.metmuseum.org/art/collection/search/911874",
+ "license": "CC0",
+ "tags": [
+  "酒文化",
+  "礼制"
+ ],
+ "related": [],
+ "raw_ref": "raw/met/911874.json",
+ "needs_review": false,
+ "fetched_at": "2026-12-03",
+ "updated_at": "2026-12-03"
+}

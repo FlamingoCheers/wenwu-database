@@ -1,0 +1,38 @@
+{
+ "relic_id": "MET-904736",
+ "name": "Historical and legendary figures",
+ "aliases": [],
+ "dynasty": "清",
+ "dynasty_confidence": "medium",
+ "year_range": [
+  1873,
+  1873
+ ],
+ "category": "杂器",
+ "material": "Album of twelve leaves; ink and color on silk",
+ "dimensions": "Image (each): 12 13/16 × 13 in. (32.5 × 33 cm)\r\nAlbum (opened): 29 13/16 × 15 5/8 in. (75.7 × 39.7 cm)\r\nAlbum (closed): 14 9/16 × 15 9/16 in. (37 × 39.5 cm)",
+ "excavated_from": "",
+ "collection": {
+  "museum": "大都会艺术博物馆",
+  "region": "北美洲",
+  "inventory_no": "2024.353.3"
+ },
+ "summary": "Album。China。Qing dynasty (1644–1911)",
+ "history": "",
+ "interpretation": [],
+ "images": [
+  {
+   "url": "https://images.metmuseum.org/CRDImages/as/original/DP-35854-001.jpg",
+   "license": "CC0",
+   "credit": "The Metropolitan Museum of Art, CC0"
+  }
+ ],
+ "source_url": "https://www.metmuseum.org/art/collection/search/904736",
+ "license": "CC0",
+ "tags": [],
+ "related": [],
+ "raw_ref": "raw/met/904736.json",
+ "needs_review": false,
+ "fetched_at": "2026-12-03",
+ "updated_at": "2026-12-03"
+}

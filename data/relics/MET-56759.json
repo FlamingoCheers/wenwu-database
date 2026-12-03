@@ -1,0 +1,40 @@
+{
+ "relic_id": "MET-56759",
+ "name": "Textile fragment",
+ "aliases": [],
+ "dynasty": "不详",
+ "dynasty_confidence": "low",
+ "year_range": [
+  200,
+  499
+ ],
+ "category": "杂器",
+ "material": "Warp-faced compound plain weave silk",
+ "dimensions": "3 × 2 7/8 in. (7.6 × 7.3 cm)",
+ "excavated_from": "",
+ "collection": {
+  "museum": "大都会艺术博物馆",
+  "region": "北美洲",
+  "inventory_no": "2000.360"
+ },
+ "summary": "Fragment。China",
+ "history": "",
+ "interpretation": [],
+ "images": [
+  {
+   "url": "https://images.metmuseum.org/CRDImages/as/original/LC-2000_360_observe.jpg",
+   "license": "CC0",
+   "credit": "The Metropolitan Museum of Art, CC0"
+  }
+ ],
+ "source_url": "https://www.metmuseum.org/art/collection/search/56759",
+ "license": "CC0",
+ "tags": [
+  "服饰"
+ ],
+ "related": [],
+ "raw_ref": "raw/met/56759.json",
+ "needs_review": true,
+ "fetched_at": "2026-12-03",
+ "updated_at": "2026-12-03"
+}

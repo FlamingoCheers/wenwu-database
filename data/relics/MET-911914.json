@@ -1,0 +1,42 @@
+{
+ "relic_id": "MET-911914",
+ "name": "Gold Coins Cover the Ground",
+ "aliases": [],
+ "dynasty": "清",
+ "dynasty_confidence": "medium",
+ "year_range": [
+  1662,
+  1722
+ ],
+ "category": "竹木牙角",
+ "material": "Woodblock print; ink on paper with additional hand coloring",
+ "dimensions": "Image: 14 1/8 × 20 3/16 in. (35.9 × 51.3 cm)\r\nSheet: 15 1/4 × 23 1/16 in. (38.7 × 58.6 cm)",
+ "excavated_from": "",
+ "collection": {
+  "museum": "大都会艺术博物馆",
+  "region": "北美洲",
+  "inventory_no": "2025.407"
+ },
+ "summary": "Print。China, Suzhou。Qing dynasty (1644–1911), Kangxi period (1662–1722)",
+ "history": "",
+ "interpretation": [],
+ "images": [
+  {
+   "url": "https://images.metmuseum.org/CRDImages/as/original/DP-40856-001.jpg",
+   "license": "CC0",
+   "credit": "The Metropolitan Museum of Art, CC0"
+  }
+ ],
+ "source_url": "https://www.metmuseum.org/art/collection/search/911914",
+ "license": "CC0",
+ "tags": [
+  "货币金融",
+  "酒文化",
+  "礼制"
+ ],
+ "related": [],
+ "raw_ref": "raw/met/911914.json",
+ "needs_review": false,
+ "fetched_at": "2026-12-03",
+ "updated_at": "2026-12-03"
+}

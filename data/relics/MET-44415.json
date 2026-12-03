@@ -1,0 +1,38 @@
+{
+ "relic_id": "MET-44415",
+ "name": "Hair ornament",
+ "aliases": [],
+ "dynasty": "不详",
+ "dynasty_confidence": "low",
+ "year_range": [
+  800,
+  1199
+ ],
+ "category": "玻璃器",
+ "material": "Glass",
+ "dimensions": "W. 7/8 in. (2.2 cm); L. 6 1/2 in. (16.5 cm)",
+ "excavated_from": "",
+ "collection": {
+  "museum": "大都会艺术博物馆",
+  "region": "北美洲",
+  "inventory_no": "1994.605.116"
+ },
+ "summary": "Hair ornament。China。Tang  (618–907) or Song (960–1279) dynasty",
+ "history": "",
+ "interpretation": [],
+ "images": [
+  {
+   "url": "https://images.metmuseum.org/CRDImages/as/original/DP-47506-001.jpg",
+   "license": "CC0",
+   "credit": "The Metropolitan Museum of Art, CC0"
+  }
+ ],
+ "source_url": "https://www.metmuseum.org/art/collection/search/44415",
+ "license": "CC0",
+ "tags": [],
+ "related": [],
+ "raw_ref": "raw/met/44415.json",
+ "needs_review": true,
+ "fetched_at": "2026-12-03",
+ "updated_at": "2026-12-03"
+}

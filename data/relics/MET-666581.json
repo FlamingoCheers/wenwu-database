@@ -1,0 +1,41 @@
+{
+ "relic_id": "MET-666581",
+ "name": "Brush and cover",
+ "aliases": [],
+ "dynasty": "不详",
+ "dynasty_confidence": "low",
+ "year_range": [
+  1600,
+  1699
+ ],
+ "category": "漆器",
+ "material": "Red lacquer",
+ "dimensions": "L. inc. cover 8 7/8 in. (22.5 cm)",
+ "excavated_from": "",
+ "collection": {
+  "museum": "大都会艺术博物馆",
+  "region": "北美洲",
+  "inventory_no": "2015.500.1.109a, b"
+ },
+ "summary": "Writing brush。China",
+ "history": "",
+ "interpretation": [],
+ "images": [
+  {
+   "url": "https://images.metmuseum.org/CRDImages/as/original/DP-35123-001.jpg",
+   "license": "CC0",
+   "credit": "The Metropolitan Museum of Art, CC0"
+  }
+ ],
+ "source_url": "https://www.metmuseum.org/art/collection/search/666581",
+ "license": "CC0",
+ "tags": [
+  "文房",
+  "文字书写"
+ ],
+ "related": [],
+ "raw_ref": "raw/met/666581.json",
+ "needs_review": true,
+ "fetched_at": "2026-12-03",
+ "updated_at": "2026-12-03"
+}

@@ -1,0 +1,40 @@
+{
+ "relic_id": "MET-40961",
+ "name": "Covered Box",
+ "aliases": [],
+ "dynasty": "不详",
+ "dynasty_confidence": "low",
+ "year_range": [
+  1800,
+  1999
+ ],
+ "category": "杂器",
+ "material": "Enamel",
+ "dimensions": "H. 1 1/2 in. (3.8 cm); Diam. 2 9/16 in. (6.5 cm)",
+ "excavated_from": "",
+ "collection": {
+  "museum": "大都会艺术博物馆",
+  "region": "北美洲",
+  "inventory_no": "1971.180.221a, b"
+ },
+ "summary": "Covered box。China",
+ "history": "",
+ "interpretation": [],
+ "images": [
+  {
+   "url": "https://images.metmuseum.org/CRDImages/as/original/LC-1971_180_221_01.jpg",
+   "license": "CC0",
+   "credit": "The Metropolitan Museum of Art, CC0"
+  }
+ ],
+ "source_url": "https://www.metmuseum.org/art/collection/search/40961",
+ "license": "CC0",
+ "tags": [
+  "动物"
+ ],
+ "related": [],
+ "raw_ref": "raw/met/40961.json",
+ "needs_review": true,
+ "fetched_at": "2026-12-03",
+ "updated_at": "2026-12-03"
+}

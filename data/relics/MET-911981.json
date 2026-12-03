@@ -1,0 +1,38 @@
+{
+ "relic_id": "MET-911981",
+ "name": "Scene of Westerners",
+ "aliases": [],
+ "dynasty": "清",
+ "dynasty_confidence": "medium",
+ "year_range": [
+  1796,
+  1820
+ ],
+ "category": "竹木牙角",
+ "material": "Woodblock print; ink on paper with additional hand coloring",
+ "dimensions": "Image: 19 3/4 × 36 3/8 in. (50.2 × 92.4 cm)\r\nSheet: 20 7/8 × 37 3/8 in. (53 × 94.9 cm)",
+ "excavated_from": "",
+ "collection": {
+  "museum": "大都会艺术博物馆",
+  "region": "北美洲",
+  "inventory_no": "2025.435"
+ },
+ "summary": "Print。China, Suzhou。Qing dynasty (1644–1911), Jiaqing period (1796–1820)",
+ "history": "",
+ "interpretation": [],
+ "images": [
+  {
+   "url": "https://images.metmuseum.org/CRDImages/as/original/DP-40867-001.jpg",
+   "license": "CC0",
+   "credit": "The Metropolitan Museum of Art, CC0"
+  }
+ ],
+ "source_url": "https://www.metmuseum.org/art/collection/search/911981",
+ "license": "CC0",
+ "tags": [],
+ "related": [],
+ "raw_ref": "raw/met/911981.json",
+ "needs_review": false,
+ "fetched_at": "2026-12-03",
+ "updated_at": "2026-12-03"
+}

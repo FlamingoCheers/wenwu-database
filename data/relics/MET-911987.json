@@ -1,0 +1,43 @@
+{
+ "relic_id": "MET-911987",
+ "name": "Eight Immortals and Twelve Zodiac Animals",
+ "aliases": [],
+ "dynasty": "汉",
+ "dynasty_confidence": "medium",
+ "year_range": [
+  18,
+  18
+ ],
+ "category": "竹木牙角",
+ "material": "Woodblock print; ink on paper with additional hand coloring",
+ "dimensions": "Image: 14 3/16 × 14 5/16 in. (36 × 36.3 cm)\r\nSheet: 15 3/8 × 15 3/8 in. (39 × 39 cm)",
+ "excavated_from": "",
+ "collection": {
+  "museum": "大都会艺术博物馆",
+  "region": "北美洲",
+  "inventory_no": "2025.439"
+ },
+ "summary": "Print。China, Suzhou。Qing dynasty (1644–1911), Qianlong period (1736–1795)",
+ "history": "",
+ "interpretation": [],
+ "images": [
+  {
+   "url": "https://images.metmuseum.org/CRDImages/as/original/DP-41333-001.jpg",
+   "license": "CC0",
+   "credit": "The Metropolitan Museum of Art, CC0"
+  }
+ ],
+ "source_url": "https://www.metmuseum.org/art/collection/search/911987",
+ "license": "CC0",
+ "tags": [
+  "道教",
+  "神话宗教",
+  "天文历法",
+  "生肖"
+ ],
+ "related": [],
+ "raw_ref": "raw/met/911987.json",
+ "needs_review": false,
+ "fetched_at": "2026-12-03",
+ "updated_at": "2026-12-03"
+}

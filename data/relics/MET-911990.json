@@ -1,0 +1,41 @@
+{
+ "relic_id": "MET-911990",
+ "name": "White Snake Tale Game",
+ "aliases": [],
+ "dynasty": "汉",
+ "dynasty_confidence": "medium",
+ "year_range": [
+  18,
+  18
+ ],
+ "category": "竹木牙角",
+ "material": "Woodblock print; ink on paper with additional hand coloring",
+ "dimensions": "Image: Diam. 10 7/16 in. (26.5 cm)",
+ "excavated_from": "",
+ "collection": {
+  "museum": "大都会艺术博物馆",
+  "region": "北美洲",
+  "inventory_no": "2025.440"
+ },
+ "summary": "Print。China, Suzhou。Qing dynasty (1644–1911), Qianlong period (1736–1795)",
+ "history": "",
+ "interpretation": [],
+ "images": [
+  {
+   "url": "https://images.metmuseum.org/CRDImages/as/original/DP-41451-001.jpg",
+   "license": "CC0",
+   "credit": "The Metropolitan Museum of Art, CC0"
+  }
+ ],
+ "source_url": "https://www.metmuseum.org/art/collection/search/911990",
+ "license": "CC0",
+ "tags": [
+  "游戏",
+  "博戏"
+ ],
+ "related": [],
+ "raw_ref": "raw/met/911990.json",
+ "needs_review": false,
+ "fetched_at": "2026-12-03",
+ "updated_at": "2026-12-03"
+}
