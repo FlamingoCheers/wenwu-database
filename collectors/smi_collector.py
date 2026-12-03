@@ -113,8 +113,7 @@ def pick_category(text):
     for keys, cat in CAT_RULES:
         if any(k in low for k in keys):
             return cat
-    cat, _conf = map_category(text)
-    return cat
+    return map_category(text)
 
 
 def build_relic(row):
@@ -178,6 +177,9 @@ def build_relic(row):
         summary = (summary + "。Provenance: " + provenance)[:400] if summary else ("Provenance: " + provenance)[:400]
     summary = summary[:400] or None
 
+    if not images:
+        return None
+
     rel = {
         "relic_id": "SMI-" + re.sub(r"[^A-Za-z0-9._-]+", "_", record_id),
         "name": title,
@@ -199,7 +201,7 @@ def build_relic(row):
         },
         "images": [{"url": im["url"], "license": "CC0",
                     "credit": "National Museum of Asian Art, Smithsonian Institution"} for im in images],
-        "source_url": link,
+        "source_url": link or f"https://www.si.edu/object/{record_id}",
         "license": "CC0",
         "tags": map_tags(title, medium, labels("topic"), object_type),
         "related": [],
@@ -216,7 +218,7 @@ def main():
     ap.add_argument("--limit", type=int, default=100, help="max records to WRITE this run (0=all)")
     ap.add_argument("--sleep", type=float, default=0.6)
     ap.add_argument("--max-pages", type=int, default=0, help="0 = walk until rowCount exhausted")
-    ap.add_argument("--query", default="China")
+    ap.add_argument("--query", default="unit_code:NMAA")
     ap.add_argument("--start", type=int, default=0)
     ap.add_argument("--out-dir", default=OUT_DIR)
     ap.add_argument("--raw-dir", default=RAW_DIR)
@@ -226,63 +228,63 @@ def main():
     key = load_key()
     os.makedirs(args.out_dir, exist_ok=True)
     os.makedirs(args.raw_dir, exist_ok=True)
-    reject_log = open(os.path.join(args.raw_dir, "non_china_skipped.jsonl"), "a", encoding="utf-8")
 
     written = 0
     skipped = 0
     start = args.start
-    while True:
-        cache = os.path.join(args.raw_dir, "search_%s_%d.json" % (hashlib.md5(args.query.encode()).hexdigest()[:8], start))
-        if os.path.exists(cache):
-            data = json.load(open(cache, encoding="utf-8"))
-        else:
-            q = urllib.parse.quote(args.query)
-            url = f"{API}?api_key={key}&q={q}&rows=100&start={start}"
-            data = get_json(url)
-            if not data:
-                print(f"page {start} failed after retries, stopping")
-                break
-            with open(cache, "w", encoding="utf-8") as f:
-                json.dump(data, f, ensure_ascii=False)
-            time.sleep(args.sleep)
+    with open(os.path.join(args.raw_dir, "non_china_skipped.jsonl"), "a", encoding="utf-8") as reject_log:
+        while True:
+            cache = os.path.join(args.raw_dir, "search_%s_%d.json" % (hashlib.md5(args.query.encode()).hexdigest()[:8], start))
+            if os.path.exists(cache):
+                data = json.load(open(cache, encoding="utf-8"))
+            else:
+                q = urllib.parse.quote(args.query)
+                url = f"{API}?api_key={key}&q={q}&rows=100&start={start}"
+                data = get_json(url)
+                if not data:
+                    print(f"page {start} failed after retries, stopping")
+                    break
+                with open(cache, "w", encoding="utf-8") as f:
+                    json.dump(data, f, ensure_ascii=False)
+                time.sleep(args.sleep)
 
-        resp = data.get("response", {}) or {}
-        rows = resp.get("rows", []) or []
-        total = resp.get("rowCount", 0)
-        nmaa = [r for r in rows if r.get("unitCode") == UNIT and r.get("type") == "edanmdm"]
-        print(f"page {start}: rows={len(rows)} NMAA={len(nmaa)} kept={written} skipped_noncn={skipped} (query total {total})", flush=True)
+            resp = data.get("response", {}) or {}
+            rows = resp.get("rows", []) or []
+            total = resp.get("rowCount", 0)
+            nmaa = [r for r in rows if r.get("unitCode") == UNIT and r.get("type") == "edanmdm"]
+            print(f"page {start}: rows={len(rows)} NMAA={len(nmaa)} kept={written} skipped_noncn={skipped} (query total {total})", flush=True)
 
-        for row in nmaa:
-            if not args.no_china_filter:
-                ft = row.get("content", {}).get("freetext", {}) or {}
-                ist = row.get("content", {}).get("indexedStructured", {}) or {}
-                if not is_china_related(ft, ist):
-                    skipped += 1
-                    reject_log.write(json.dumps({"id": row.get("id"), "url": row.get("url"),
-                                                 "title": TAG_RE.sub("", row.get("title", ""))},
-                                                ensure_ascii=False) + "\n")
+            for row in nmaa:
+                if not args.no_china_filter:
+                    ft = row.get("content", {}).get("freetext", {}) or {}
+                    ist = row.get("content", {}).get("indexedStructured", {}) or {}
+                    if not is_china_related(ft, ist):
+                        skipped += 1
+                        reject_log.write(json.dumps({"id": row.get("id"), "url": row.get("url"),
+                                                     "title": TAG_RE.sub("", row.get("title", ""))},
+                                                    ensure_ascii=False) + "\n")
+                        continue
+                rel = build_relic(row)
+                if not rel:
                     continue
-            rel = build_relic(row)
-            if not rel:
-                continue
-            path = os.path.join(args.out_dir, rel["id"] + ".json")
-            if os.path.exists(path):
-                continue
-            with open(path, "w", encoding="utf-8") as f:
-                json.dump(rel, f, ensure_ascii=False, indent=1)
-            written += 1
-            if args.limit and written >= args.limit:
-                print(f"limit {args.limit} reached, stopping")
-                print(json.dumps(rel, ensure_ascii=False)[:400])
-                return
+                path = os.path.join(args.out_dir, rel["relic_id"] + ".json")
+                if os.path.exists(path):
+                    continue
+                with open(path, "w", encoding="utf-8") as f:
+                    json.dump(rel, f, ensure_ascii=False, indent=1)
+                written += 1
+                if args.limit and written >= args.limit:
+                    print(f"limit {args.limit} reached, stopping")
+                    print(json.dumps(rel, ensure_ascii=False)[:400])
+                    return
 
-        start += 100
-        if rows and start >= total:
-            print(f"query exhausted at start={start} (total {total})")
-            break
-        if args.max_pages and start >= args.start + args.max_pages * 100:
-            print(f"max pages reached")
-            break
+            start += 100
+            if not rows or start >= total:
+                print(f"query exhausted at start={start} (total {total})")
+                break
+            if args.max_pages and start >= args.start + args.max_pages * 100:
+                print(f"max pages reached")
+                break
 
 
 if __name__ == "__main__":

@@ -95,7 +95,7 @@ def main():
         for name, errs in sample:
             print(f"  {name}: {'; '.join(errs)}")
         print(f"  ...完整报告见 {REPORT}")
-    return 0
+    return 1 if bad else 0
 
 if __name__ == "__main__":
     sys.exit(main())

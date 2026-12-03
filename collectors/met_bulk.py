@@ -11,9 +11,10 @@ consecutive failures trips a circuit breaker instead of spinning for hours.
 """
 import argparse
 import csv
-import io
+import http.cookiejar
 import json
 import sys
+import threading
 import time
 import urllib.request
 import urllib.error
@@ -28,8 +29,28 @@ CSV_URL = "https://media.githubusercontent.com/media/metmuseum/openaccess/master
 TODAY = date.today().isoformat()
 RAW_DIR = mc.RAW_DIR
 RELICS_DIR = mc.RELICS_DIR
+META_SKIP_FILE = mc.ROOT / "data" / "meta" / "met_skipped.json"
 CSV_PATH = RAW_DIR / "MetObjects.csv"
 LFS_MARK = b"version https://git-lfs.github.com/spec/v1"
+
+_thread_local = threading.local()
+
+
+class DeadObjectError(Exception):
+    pass
+
+
+class RateLimitBlockedError(Exception):
+    pass
+
+
+def _get_opener():
+    opener = getattr(_thread_local, "opener", None)
+    if opener is None:
+        jar = http.cookiejar.CookieJar()
+        opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
+        _thread_local.opener = opener
+    return opener
 
 
 def download_csv(force=False):
@@ -79,15 +100,25 @@ def load_china_pd_ids():
     return sorted(set(ids))
 
 
-def get_json(url, retries=8):
+def get_json(url, retries=4):
     last = None
+    opener = _get_opener()
     for attempt in range(retries):
         try:
             req = urllib.request.Request(url, headers=mc.HEADERS)
-            with urllib.request.urlopen(req, timeout=30) as resp:
+            with opener.open(req, timeout=30) as resp:
                 return json.loads(resp.read().decode("utf-8"))
         except urllib.error.HTTPError as exc:
             last = exc
+            if exc.code in (404, 410):
+                raise DeadObjectError(f"HTTP {exc.code}") from exc
+            if exc.code == 403:
+                if attempt == retries - 1:
+                    raise RateLimitBlockedError("HTTP 403 persisted after backoffs") from exc
+                wait = 60.0 * (attempt + 1)
+                print(f"  403 WAF throttle, sleeping {wait:.0f}s", flush=True)
+                time.sleep(wait)
+                continue
             if exc.code == 429:
                 wait = 90.0
                 ra = exc.headers.get("Retry-After") if exc.headers else None
@@ -109,11 +140,28 @@ def get_json(url, retries=8):
     raise last
 
 
+def _load_skip_set():
+    skip_set = set()
+    for p in (META_SKIP_FILE, RAW_DIR / "_skipped.json"):
+        if p.exists():
+            skip_set.update(json.loads(p.read_text(encoding="utf-8")))
+    return skip_set
+
+
+def _save_skip_set(skip_set):
+    ordered = sorted(skip_set)
+    RAW_DIR.mkdir(parents=True, exist_ok=True)
+    (RAW_DIR / "_skipped.json").write_text(json.dumps(ordered), encoding="utf-8")
+    META_SKIP_FILE.parent.mkdir(parents=True, exist_ok=True)
+    META_SKIP_FILE.write_text(json.dumps(ordered, indent=1) + "\n", encoding="utf-8")
+
+
 def main():
     parser = argparse.ArgumentParser(description="Met bulk-CSV 采集器（中国 PD 子集）")
     parser.add_argument("--limit", type=int, default=0, help="本次处理对象数上限（含跳过），0=全量")
-    parser.add_argument("--sleep", type=float, default=1.0, help="每请求间隔秒（每线程）")
-    parser.add_argument("--workers", type=int, default=2, help="并发线程数")
+    parser.add_argument("--sleep", type=float, default=2.0, help="每请求间隔秒（每线程）")
+    parser.add_argument("--workers", type=int, default=1, help="并发线程数")
+    parser.add_argument("--max-minutes", type=float, default=240, help="最长运行分钟数，超时优雅退出并保存进度")
     parser.add_argument("--force", action="store_true", help="覆盖已存在的记录")
     parser.add_argument("--csv-only", action="store_true", help="仅下载并过滤 CSV，不拉详情")
     parser.add_argument("--refresh-csv", action="store_true", help="强制重新下载 CSV")
@@ -123,8 +171,7 @@ def main():
     ids = load_china_pd_ids()
     print(f"bulk 过滤命中（亚洲艺术部+PD+中国）: {len(ids)} 件", flush=True)
 
-    skip_file = RAW_DIR / "_skipped.json"
-    skip_set = set(json.loads(skip_file.read_text(encoding="utf-8"))) if skip_file.exists() else set()
+    skip_set = _load_skip_set()
     todo = []
     skipped = 0
     for oid in ids:
@@ -144,7 +191,9 @@ def main():
     failures = []
     skip_new = []
     consec_fail = 0
+    consec_403 = 0
     done_n = 0
+    deadline = time.time() + args.max_minutes * 60 if args.max_minutes > 0 else float("inf")
 
     def work(oid):
         raw_path = RAW_DIR / f"{oid}.json"
@@ -163,13 +212,19 @@ def main():
             record = mc.to_record(obj)
             if not record["images"]:
                 return ("skip", oid, None)
+            RELICS_DIR.mkdir(parents=True, exist_ok=True)
             (RELICS_DIR / f"MET-{oid}.json").write_text(
                 json.dumps(record, ensure_ascii=False, indent=1), encoding="utf-8")
             return ("ok", oid, None)
+        except DeadObjectError as exc:
+            return ("skip", oid, str(exc))
+        except RateLimitBlockedError as exc:
+            return ("ratelimit", oid, str(exc))
         except Exception as exc:
             return ("fail", oid, str(exc))
 
     aborted = False
+    rate_stopped = False
     with ThreadPoolExecutor(max_workers=args.workers) as ex:
         futures = [ex.submit(work, oid) for oid in todo]
         for fut in as_completed(futures):
@@ -178,18 +233,37 @@ def main():
             if status == "ok":
                 ok += 1
                 consec_fail = 0
+                consec_403 = 0
             elif status == "skip":
                 skip_new.append(oid)
                 skipped += 1
                 consec_fail = 0
+                consec_403 = 0
+            elif status == "ratelimit":
+                failed += 1
+                consec_fail += 1
+                consec_403 += 1
+                failures.append({"objectID": oid, "error": err})
+                if consec_403 >= 3:
+                    print(f"::warning::Met 403 WAF persistent after retries ({consec_403} consecutive), saving progress and stopping", flush=True)
+                    rate_stopped = True
+                    for f2 in futures:
+                        f2.cancel()
+                    break
             else:
                 failed += 1
                 consec_fail += 1
+                consec_403 = 0
                 failures.append({"objectID": oid, "error": err})
                 if failed % 100 == 1:
                     print(f"  fail sample: {err}", flush=True)
             if done_n % 200 == 0:
                 print(f"进度 {done_n}/{len(todo)}  入库 {ok}  跳过 {skipped}  失败 {failed}", flush=True)
+            if time.time() > deadline:
+                print(f"到达 {args.max_minutes} 分钟时限，优雅停止并保存进度", flush=True)
+                for f2 in futures:
+                    f2.cancel()
+                break
             broke = consec_fail >= 100 or (done_n >= 500 and failed > done_n * 0.6)
             if broke:
                 print(f"::error::circuit breaker: consec={consec_fail} failed={failed}/{done_n}, aborting", flush=True)
@@ -204,13 +278,18 @@ def main():
 
     if skip_new:
         skip_set.update(skip_new)
-        skip_file.write_text(json.dumps(sorted(skip_set)), encoding="utf-8")
+        _save_skip_set(skip_set)
     if failures:
         (RAW_DIR / "_failures.json").write_text(
             json.dumps(failures, ensure_ascii=False, indent=1), encoding="utf-8")
 
-    print(f"完成：入库 {ok}  跳过 {skipped}  失败 {failed}" + ("  [已熔断]" if aborted else ""), flush=True)
-    sys.exit(1 if (aborted or (todo and failed > len(todo) * 0.5)) else 0)
+    tag = "  [已熔断]" if aborted else ("  [限流暂停]" if rate_stopped else "")
+    print(f"完成：入库 {ok}  跳过 {skipped}  失败 {failed}{tag}", flush=True)
+    if aborted:
+        sys.exit(1)
+    if rate_stopped:
+        sys.exit(0 if (ok > 0 or skip_new) else 1)
+    sys.exit(1 if (todo and failed > len(todo) * 0.5) else 0)
 
 
 if __name__ == "__main__":

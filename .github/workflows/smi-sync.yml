@@ -42,7 +42,7 @@ jobs:
           SI_API_KEY: ${{ secrets.SI_API_KEY }}
         run: |
           python -X utf8 collectors/smi_collector.py \
-            --query "National Museum of Asian Art" \
+            --query "unit_code:NMAA" \
             --sleep "${{ github.event.inputs.sleep || '0.7' }}" \
             --limit "${{ github.event.inputs.limit || '0' }}"
 
@@ -62,7 +62,12 @@ jobs:
             exit 0
           fi
           git commit -m "data: SMI monthly sync $(date -u +%F)"
+          ok=0
           for i in 1 2 3; do
-            git pull --rebase origin master && git push origin master && break
+            if git pull --rebase origin master && git push origin master; then ok=1; break; fi
             echo "retry $i"; sleep 10
           done
+          if [ "$ok" != "1" ]; then
+            echo "::error::push failed after 3 rebase retries"
+            exit 1
+          fi

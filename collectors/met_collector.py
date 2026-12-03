@@ -116,15 +116,14 @@ def main():
     RELICS_DIR.mkdir(parents=True, exist_ok=True)
 
     if args.remap:
-        ok = failed = 0
+        ok = skipped = failed = 0
         failures = []
         for out_path in sorted(RELICS_DIR.glob("MET-*.json")):
             oid = out_path.stem.removeprefix("MET-")
             raw_path = RAW_DIR / f"{oid}.json"
             try:
                 if not raw_path.exists():
-                    print(f"缺 raw 缓存: {raw_path.name}", flush=True)
-                    failed += 1
+                    skipped += 1
                     continue
                 obj = json.loads(raw_path.read_text(encoding="utf-8"))
                 record = to_record(obj)
@@ -139,7 +138,7 @@ def main():
                 failures.append({"objectID": oid, "error": str(exc)})
         if failures:
             (RAW_DIR / "_failures.json").write_text(json.dumps(failures, ensure_ascii=False, indent=1), encoding="utf-8")
-        print(f"重映射完成: {ok}  失败 {failed}")
+        print(f"重映射完成: {ok}  缺raw跳过 {skipped}  失败 {failed}")
         return 0 if failed == 0 else 1
 
     listing = http_get_json(f"{API}/objects?departmentIds={ASIAN_ART_DEPT}")

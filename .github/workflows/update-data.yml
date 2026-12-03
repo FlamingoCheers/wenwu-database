@@ -14,7 +14,11 @@ on:
       workers:
         description: "Concurrent fetch workers"
         required: false
-        default: "12"
+        default: "1"
+      sleep:
+        description: "Seconds between requests per worker"
+        required: false
+        default: "2.0"
 
 permissions:
   contents: write
@@ -39,10 +43,14 @@ jobs:
             met-raw-
 
       - name: Bulk filter + collect China PD subset (Met)
-        run: python collectors/met_bulk.py --limit ${{ github.event.inputs.limit || 0 }}
+        run: |
+          python collectors/met_bulk.py \
+            --limit "${{ github.event.inputs.limit || '0' }}" \
+            --workers "${{ github.event.inputs.workers || '1' }}" \
+            --sleep "${{ github.event.inputs.sleep || '2.0' }}"
 
-      - name: Remap existing records (propagate mapping upgrades)
-        run: python collectors/met_collector.py --remap
+      - name: Validate
+        run: python pipeline/validate.py
 
       - name: Build SQLite snapshot
         run: python pipeline/build_db.py
@@ -52,6 +60,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/relics
+          if [ -f data/meta/met_skipped.json ]; then
+            git add data/meta/met_skipped.json
+          fi
           if git diff --cached --quiet; then
             echo "No new data"
           else
